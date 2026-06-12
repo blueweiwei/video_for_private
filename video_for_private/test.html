@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API 测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            border: 1px solid #ddd;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+        }
+        button {
+            padding: 8px 16px;
+            margin: 5px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            background: #f5f5f5;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .success {
+            color: #28a745;
+        }
+        .error {
+            color: #dc3545;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea {
+            height: 100px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>API 测试页面</h1>
+    
+    <div class="test-section">
+        <h3>1. 数据库连接测试</h3>
+        <button onclick="testDatabase()">测试数据库连接</button>
+        <div id="db-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>2. 获取视频列表</h3>
+        <button onclick="getVideoList()">获取视频列表</button>
+        <div id="list-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>3. 创建视频</h3>
+        <input type="text" id="video-title" placeholder="视频标题" value="测试视频">
+        <input type="text" id="video-desc" placeholder="视频描述" value="这是一个测试视频">
+        <input type="text" id="video-url" placeholder="视频 URL" value="https://www.w3schools.com/html/mov_bbb.mp4">
+        <input type="text" id="video-img" placeholder="封面图片 URL" value="https://via.placeholder.com/640x360">
+        <button onclick="createVideo()">创建视频</button>
+        <div id="create-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>4. 获取单个视频</h3>
+        <input type="number" id="video-id" placeholder="视频 ID" value="1">
+        <button onclick="getVideo()">获取视频详情</button>
+        <div id="video-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>5. 更新视频</h3>
+        <input type="number" id="update-id" placeholder="视频 ID" value="1">
+        <input type="text" id="update-title" placeholder="新标题" value="更新后的标题">
+        <button onclick="updateVideo()">更新视频</button>
+        <div id="update-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>6. 删除视频</h3>
+        <input type="number" id="delete-id" placeholder="视频 ID" value="1">
+        <button onclick="deleteVideo()">删除视频</button>
+        <div id="delete-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>7. 管理员登录</h3>
+        <input type="text" id="admin-username" placeholder="用户名" value="admin">
+        <input type="password" id="admin-password" placeholder="密码" value="password">
+        <button onclick="adminLogin()">登录</button>
+        <button onclick="adminCheck()">检查登录状态</button>
+        <button onclick="adminLogout()">退出登录</button>
+        <div id="admin-result" class="result"></div>
+    </div>
+
+    <script>
+        function showResult(elementId, data, isError = false) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<pre class="${isError ? 'error' : 'success'}">${JSON.stringify(data, null, 2)}</pre>`;
+        }
+
+        // 1. 测试数据库连接
+        function testDatabase() {
+            fetch('/api/videos.php?order=-createdAt&limit=1')
+                .then(response => response.json())
+                .then(data => showResult('db-result', data))
+                .catch(error => showResult('db-result', { error: error.message }, true));
+        }
+
+        // 2. 获取视频列表
+        function getVideoList() {
+            fetch('/api/videos.php?order=-createdAt&limit=10')
+                .then(response => response.json())
+                .then(data => showResult('list-result', data))
+                .catch(error => showResult('list-result', { error: error.message }, true));
+        }
+
+        // 3. 创建视频
+        function createVideo() {
+            const data = {
+                title: document.getElementById('video-title').value,
+                desc: document.getElementById('video-desc').value,
+                url: document.getElementById('video-url').value,
+                img: document.getElementById('video-img').value
+            };
+
+            fetch('/api/videos.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => showResult('create-result', data))
+            .catch(error => showResult('create-result', { error: error.message }, true));
+        }
+
+        // 4. 获取单个视频
+        function getVideo() {
+            const id = document.getElementById('video-id').value;
+            fetch('/api/videos.php/' + id)
+                .then(response => response.json())
+                .then(data => showResult('video-result', data))
+                .catch(error => showResult('video-result', { error: error.message }, true));
+        }
+
+        // 5. 更新视频
+        function updateVideo() {
+            const id = document.getElementById('update-id').value;
+            const data = {
+                title: document.getElementById('update-title').value
+            };
+
+            fetch('/api/videos.php/' + id, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => showResult('update-result', data))
+            .catch(error => showResult('update-result', { error: error.message }, true));
+        }
+
+        // 6. 删除视频
+        function deleteVideo() {
+            const id = document.getElementById('delete-id').value;
+
+            fetch('/api/videos.php/' + id, {
+                method: 'DELETE'
+            })
+            .then(response => response.json())
+            .then(data => showResult('delete-result', data))
+            .catch(error => showResult('delete-result', { error: error.message }, true));
+        }
+
+        // 7. 管理员登录
+        function adminLogin() {
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+
+            fetch('/api/admin.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify({
+                    action: 'login',
+                    username: username,
+                    password: password
+                })
+            })
+            .then(response => response.json())
+            .then(data => showResult('admin-result', data))
+            .catch(error => showResult('admin-result', { error: error.message }, true));
+        }
+
+        // 检查登录状态
+        function adminCheck() {
+            fetch('/api/admin.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify({ action: 'check' })
+            })
+            .then(response => response.json())
+            .then(data => showResult('admin-result', data))
+            .catch(error => showResult('admin-result', { error: error.message }, true));
+        }
+
+        // 退出登录
+        function adminLogout() {
+            fetch('/api/admin.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify({ action: 'logout' })
+            })
+            .then(response => response.json())
+            .then(data => showResult('admin-result', data))
+            .catch(error => showResult('admin-result', { error: error.message }, true));
+        }
+    </script>
+</body>
+</html>
