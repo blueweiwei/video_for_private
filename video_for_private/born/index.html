@@ -16,6 +16,89 @@
 <link rel="stylesheet" type="text/css" href="../css/style.css">
 <link rel="stylesheet" type="text/css" href="../css/responsive.css">
 <link rel="stylesheet" type="text/css" href="../css/color.css">
+<style>
+.theme-toggle {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #e0e0e0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+  outline: none;
+}
+.theme-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  border-color: #d0d0d0;
+}
+.theme-toggle:focus {
+  outline: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.theme-toggle:active {
+  transform: scale(0.9);
+  background: #f5f5f5;
+  border-color: #cccccc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.theme-toggle svg {
+  width: 28px;
+  height: 28px;
+  fill: #333333;
+  transition: fill 0.3s ease;
+}
+.theme-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+.theme-toggle:focus {
+  outline: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.theme-toggle:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+.theme-toggle svg {
+  width: 28px;
+  height: 28px;
+  fill: #333333;
+}
+.dark-theme body {
+  background: #0f0f0f;
+  color: #e0e0e0;
+}
+.dark-theme .wrapper {
+  background: #0f0f0f;
+}
+.dark-theme .vid-info h3,
+.dark-theme .vc_info h4 a {
+  color: #e0e0e0;
+}
+.dark-theme .vc_info span {
+  color: #aaaaaa;
+}
+.dark-theme .abt-mk {
+  background: #1a1a1a;
+}
+</style>
+<script>
+(function() {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'dark') {
+    document.documentElement.classList.add('dark-theme');
+  }
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" integrity="sha512-qTXRIMyZIFb8iQcfjXWCO8+M5Tbc38Qi5WzdPOYZHIlZpzBHG3L3by84BBBOiRGiEb7KKtAOAs5qYdUiZiQNNQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="../js/jquery.min.js"></script>
 <script src="../js/video-data.js"></script>
@@ -154,32 +237,9 @@ $(document).ready(function() {
 							<div class="clearfix"></div>
 							
 						</div><!--abt-mk end-->
-						<div class="cmt-bx">
-							<ul class="cmt-pr">
-								<li><span>18,386</span> Comments</li>
-								<li>
-									<span><i class="icon-sort_by"></i><a href="#" title="">Sort By</a></span>
-								</li>
-							</ul>
-							<div class="clearfix"></div>
-							<div class="clearfix"></div>
-							<div class="vcp_inf pc">
-								<div class="vc_hd">
-									<img src="../images/resources/th1.png" alt="">
-								</div>
-								<form>
-									<input type="text" placeholder="Add a public comment">
-									<button type="submit">Comment</button>
-								</form>
-								<div class="clearfix"></div>
-								<div class="rt-cmt">
-									<a href="#" title="">
-										<i class="icon-cancel"></i>
-									</a>
-									<div class="clearfix"></div>
-								</div><!--vcp_inf end-->
-							</div><!--cmt-bx end-->
-							
+	</section><!--more_items_sec end-->
+
+</div><!--wrapper end-->
 
 	<section class="more_items_sec text-center">
 		<div class="container">
@@ -197,9 +257,32 @@ $(document).ready(function() {
 				</svg>
 			</a>
 		</div>
-	</section><!--more_items_sec end-->
+	</div><!--wrapper end-->
 
-</div><!--wrapper end-->
+<button class="theme-toggle" id="themeToggle" title="切换主题">
+  <svg id="themeIcon" viewBox="0 0 24 24">
+    <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+  </svg>
+</button>
+
+<script>
+(function() {
+  const toggle = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeIcon');
+  const sunIcon = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>';
+  const moonIcon = '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
+  
+  const isDark = document.documentElement.classList.contains('dark-theme');
+  icon.innerHTML = isDark ? sunIcon : moonIcon;
+  
+  toggle.addEventListener('click', function() {
+    document.documentElement.classList.toggle('dark-theme');
+    const isDarkNow = document.documentElement.classList.contains('dark-theme');
+    localStorage.setItem('theme', isDarkNow ? 'dark' : 'light');
+    icon.innerHTML = isDarkNow ? sunIcon : moonIcon;
+  });
+})();
+</script>
 
 <script src="../js/jquery.min.js"></script>
 <script src="../js/popper.js"></script>
