@@ -12,16 +12,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 session_start();
 
 // 数据库配置
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'video_db');
-define('DB_USER', 'root');
-define('DB_PASS', 'root');
+define('DB_HOST', 'mysql6.sqlpub.com');
+define('DB_PORT', '3311');
+define('DB_NAME', 'blueweiwei');
+define('DB_USER', 'blueweiwei');
+define('DB_PASS', 'Xbsjqw359caVP3oC');
 define('DB_CHARSET', 'utf8mb4');
 
 // 创建数据库连接
 function getDbConnection() {
     try {
-        $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
+        $dsn = "mysql:host=" . DB_HOST . ";port=" . DB_PORT . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
         $options = [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

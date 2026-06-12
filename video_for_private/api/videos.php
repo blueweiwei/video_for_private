@@ -63,7 +63,7 @@ function getVideoList($pdo) {
         $sortOrder = 'ASC';
     }
     
-    $sql = "SELECT id, title, description AS desc, url, thumbnail AS img, channel, duration, views, created_at, updated_at 
+    $sql = "SELECT id, title, `description` AS `desc`, url, thumbnail AS img, channel, duration, views, created_at, updated_at 
             FROM videos 
             ORDER BY {$sortField} {$sortOrder} 
             LIMIT :limit OFFSET :skip";
@@ -89,7 +89,7 @@ function getVideoList($pdo) {
 
 // 获取单个视频
 function getVideo($pdo, $id) {
-    $sql = "SELECT id, title, description AS desc, url, thumbnail AS img, channel, duration, views, created_at 
+    $sql = "SELECT id, title, `description` AS `desc`, url, thumbnail AS img, channel, duration, views, created_at 
             FROM videos WHERE id = :id";
     
     $stmt = $pdo->prepare($sql);

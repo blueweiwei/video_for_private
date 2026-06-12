@@ -16,41 +16,40 @@
 <link rel="stylesheet" type="text/css" href="../css/style.css">
 <link rel="stylesheet" type="text/css" href="../css/responsive.css">
 <link rel="stylesheet" type="text/css" href="../css/color.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" integrity="sha512-qTXRIMyZIFb8iQcfjXWCO8+M5Tbc38Qi5WzdPOYZHIlZpzBHG3L3by84BBBOiRGiEb7KKtAOAs5qYdUiZiQNNQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="../js/jquery.min.js"></script>
-<script src="../js/config.js"></script>
-<script src="../js/axios.min.js"></script>
+<script src="../js/video-data.js"></script>
 <script>
 function get_id(){
     const urlParams = new URLSearchParams(window.location.search);
     return urlParams.get('id');
 }
 
-const videoId = get_id();
-if (!videoId) {
-    alert('视频 ID 不存在');
-    window.location.href = '../index.html';
+function loadVideoDetail() {
+    const videoId = get_id();
+    
+    loadVideoData(function(videos) {
+        const video = videos.find(v => v.objectId === videoId);
+        
+        if (video) {
+            HtmlStr = '<video id="my-video" class="video-js" controls preload="auto" width="640" height="480" poster="'+video.img+'" data-setup="{}">';
+            HtmlStr += '<source src="'+video.url+'" type="video/mp4" />';
+            HtmlStr += '</video>';
+            $(".vid-pr").html(HtmlStr);
+            
+            // 更新视频信息
+            $(".vid-info h3").text(video.title);
+            $(".vc_info h4 a").text(video.desc || video.channel || '未知频道');
+        } else {
+            alert('视频不存在');
+            window.location.href = '../index.html';
+        }
+    });
 }
 
-axios({
-	method:'GET',
-	url: serverURL + '/' + videoId,
-	headers:headers
-}).then(res =>{
-    const video = res.data;
-    HtmlStr = '<video id="my-video" class="video-js" controls preload="auto" width="640" height="480" poster="'+video.img+'" data-setup="{}">';
-    HtmlStr += '<source src="'+video.url+'" type="video/mp4" />';
-    HtmlStr += '</video>';
-    $(".vid-pr").html(HtmlStr);
-    
-    // 更新视频信息
-    $(".vid-info h3").text(video.title);
-    $(".vc_info h4 a").text(video.desc || video.channel || '未知频道');
-    
-}).catch(err =>{
-    console.error('加载视频失败:', err);
-    alert('加载视频失败，请稍后重试');
-    window.location.href = '../index.html';
-})
+$(document).ready(function() {
+    loadVideoDetail();
+});
 </script>
 </head>
 <style>

@@ -4,34 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>管理员登录</title>
-    <script src="js/vue.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/ant-design-vue@1.4.10/dist/antd.min.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/ant-design-vue@1.4.10/dist/antd.min.css" rel="stylesheet" type="text/css" />
-    <link rel="stylesheet" href="css/main.css">
-    <script src="js/axios.min.js"></script>
-    <script src="js/config.js"></script>
-    <style>
-        .login-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background: #f0f2f5;
-        }
-        .login-box {
-            width: 400px;
-            padding: 40px;
-            background: #fff;
-            border-radius: 4px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        .login-title {
-            text-align: center;
-            font-size: 24px;
-            margin-bottom: 30px;
-            color: #333;
-        }
-    </style>
+<script src="js/vue.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/ant-design-vue@1.4.10/dist/antd.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/ant-design-vue@1.4.10/dist/antd.min.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="css/main.css">
 </head>
 <body>
     <div id="app">
@@ -87,32 +63,46 @@
                         return;
                     }
                     
+                    const self = this;
                     this.loading = true;
                     
-                    axios({
-                        method: 'post',
-                        url: '/api/admin.php',
-                        headers: headers,
-                        data: {
-                            action: 'login',
-                            username: this.username,
-                            password: this.password
-                        }
-                    }).then(res => {
-                        if (res.data.success) {
-                            this.$message.success('登录成功');
-                            setTimeout(() => {
-                                window.location.href = 'admin.html';
-                            }, 1000);
-                        } else {
-                            this.$message.error('用户名或密码错误');
-                        }
-                    }).catch(err => {
-                        this.$message.error('登录失败，请稍后重试');
-                        console.error(err);
-                    }).finally(() => {
-                        this.loading = false;
-                    });
+                    const loginData = {
+                        action: 'login',
+                        username: this.username,
+                        password: this.password
+                    };
+                    
+                    const request = typeof axios !== 'undefined' 
+                        ? axios.post('/api/admin.php', loginData)
+                        : fetch('/api/admin.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(loginData)
+                          });
+                    
+                    request
+                        .then(res => {
+                            if (typeof axios !== 'undefined') {
+                                return res.data;
+                            }
+                            return res.json();
+                        })
+                        .then(data => {
+                            if (data.success) {
+                                self.$message.success('登录成功');
+                                setTimeout(() => {
+                                    window.location.href = 'admin.html';
+                                }, 1000);
+                            } else {
+                                self.$message.error('用户名或密码错误');
+                            }
+                        })
+                        .catch(() => {
+                            self.$message.error('登录失败');
+                        })
+                        .finally(() => {
+                            self.loading = false;
+                        });
                 }
             }
         });

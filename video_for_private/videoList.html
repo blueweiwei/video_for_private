@@ -19,8 +19,7 @@
 <link rel="stylesheet" type="text/css" href="css/color.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" integrity="sha512-qTXRIMyZIFb8iQcfjXWCO8+M5Tbc38Qi5WzdPOYZHIlZpzBHG3L3by84BBBOiRGiEb7KKtAOAs5qYdUiZiQNNQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="js/jquery.min.js"></script>
-<script src="js/axios.min.js"></script>
-<script src="js/config.js"></script>
+<script src="js/video-data.js"></script>
 </head>
 <style>
 	body::-webkit-scrollbar{
@@ -90,39 +89,31 @@
 
 	</div><!--wrapper end-->
 <script>
+	// 直接从 JS 加载所有视频数据，不使用 API
 	function timedesc(now){
 		return moment(now).format('YYYY-MM-DD HH:mm')
 	}
-	axios({
-         method:'GET',
-         url: serverURL+'?order=-createdAt',
-         headers:headers
-		}).then(res =>{
-            HtmlStr="";
-			req=res.data.results;
-			if (req.length > 0) {
-                for(var i = 0; i < req.length; i++){
-                    HtmlStr+="<div class='col-lg-3 col-md-6 col-sm-6 col-6 full_wdth'>";
-                    HtmlStr+="<div class='videoo'>";
-                    HtmlStr+="<div class='vid_thumbainl'>";
-                    HtmlStr+="<a target='_black' href='born/index.html?id="+req[i].objectId+"' title=''>";
-                    HtmlStr+="<img src='"+req[i].img+"' alt=''>";
-                    HtmlStr+="<span class='watch_later'><i class='icon-watch_later_fill'></i></span>";
-                    HtmlStr+="</a></div>";
-                    HtmlStr+="<div class='video_info'>";
-                    HtmlStr+="<h3><a target='_black' href='born/index.html?id="+req[i].objectId+"' title=''>"+req[i].title+"</a></h3>";
-                    HtmlStr+="<h4><a target='_black' href='born/index.html?id="+req[i].objectId+"' title=''>"+req[i].desc+"</a> <span class='verify_ic'><i class='icon-tick'></i></span></h4>";
-                    HtmlStr+="<span><small class='posted_dt'>"+timedesc(req[i].createdAt)+"</small></span>";
-                    HtmlStr+="</div></div></div>";
-                }
-            } else {
-                HtmlStr="<div style='text-align:center;width:100%;padding:50px;'><h3>暂无视频</h3></div>";
-            }
-			$("#videolist").html(HtmlStr);
-       }).catch(err => {
-            console.error('加载视频失败:', err);
-            $("#videolist").html("<div style='text-align:center;width:100%;padding:50px;'><h3>加载失败</h3></div>");
-       })
+	HtmlStr="";
+	req = videoData;
+	if (req.length > 0) {
+        for(var i = 0; i < req.length; i++){
+            HtmlStr+="<div class='col-lg-3 col-md-6 col-sm-6 col-6 full_wdth'>";
+            HtmlStr+="<div class='videoo'>";
+            HtmlStr+="<div class='vid_thumbainl'>";
+            HtmlStr+="<a target='_black' href='born/index.html?id="+req[i].objectId+"' title=''>";
+            HtmlStr+="<img src='"+req[i].img+"' alt=''>";
+            HtmlStr+="<span class='watch_later'><i class='icon-watch_later_fill'></i></span>";
+            HtmlStr+="</a></div>";
+            HtmlStr+="<div class='video_info'>";
+            HtmlStr+="<h3><a target='_black' href='born/index.html?id="+req[i].objectId+"' title=''>"+req[i].title+"</a></h3>";
+            HtmlStr+="<h4><a target='_black' href='born/index.html?id="+req[i].objectId+"' title=''>"+req[i].desc+"</a> <span class='verify_ic'><i class='icon-tick'></i></span></h4>";
+            HtmlStr+="<span><small class='posted_dt'>"+timedesc(req[i].createdAt)+"</small></span>";
+            HtmlStr+="</div></div></div>";
+        }
+    } else {
+        HtmlStr="<div style='text-align:center;width:100%;padding:50px;'><h3>暂无视频</h3></div>";
+    }
+	$("#videolist").html(HtmlStr);
 </script>
 
 
