@@ -95,7 +95,7 @@
 	}
 axios({
 	         method:'GET',
-	         url: VIDEOS_URL+'?order=created_at.desc',
+	         url: VIDEOS_URL+'?order=created_at.desc&is_disabled=not.is.true',
 	         headers:supabaseHeaders
 			}).then(res =>{
 	            HtmlStr="";

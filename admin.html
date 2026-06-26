@@ -78,9 +78,14 @@
 		                      }"
 		                      size="middle"
 		                      >
-		                        <a slot="action" slot-scope="row, record, index" href="javascript:;">
-		                          <a-button @click="visible = true,edit(index)" type="primary" size="small" style="margin-right: 6px;">修改</a-button>
-		                          <a-button type="danger" size="small" ghost @click="remove(index)">删除</a-button>
+		                        <a slot="action" slot-scope="text, record, index" href="javascript:;">
+		                          <a-button @click="visible = true,edit(index)" type="primary" size="small" style="margin-right: 4px;">修改</a-button>
+		                          <template v-if="record.is_disabled">
+		                            <a-button type="default" size="small" @click="restore(index)" style="color:#28a948;border-color:#28a948;">恢复</a-button>
+		                          </template>
+		                          <template v-else>
+		                            <a-button type="danger" size="small" ghost @click="remove(index)">禁用</a-button>
+		                          </template>
 		                        </a>
 		                      </a-table>
                       </div>
@@ -217,13 +222,15 @@
           columns : [
             { title: '标题', width: 100, dataIndex: 'title', key: 'title', fixed: 'left' },
             { title: '视频描述', width: 200,dataIndex: 'description', key: 'description' },
-            { title: '视频背景图', width: 100,dataIndex: 'thumb_url', key: 'thumb_url' },
-            { title: '视频链接', dataIndex: 'video_url', key: 'video_url' },
+            { title: '封面', width: 80,dataIndex: 'thumb_url', key: 'thumb_url', ellipsis: true },
+            { title: '状态', width: 60, dataIndex: 'is_disabled', key: 'is_disabled',
+              customRender: function(v) { return v ? '<span style="color:#fc0035;font-weight:500">已禁用</span>' : '<span style="color:#28a948">正常</span>'; }
+            },
             {
-              title: '编辑',
+              title: '操作',
               key: 'operation',
               fixed: 'right',
-              width: 140,
+              width: 160,
               scopedSlots: { customRender: 'action' },
             },
           ],
@@ -283,9 +290,7 @@
             this.$message.success("第"+this.tableConfig.pageNum+"页的第"+index+"个");
           },
           remove(index){
-            this.delData(index),
-            this.formdata.splice(index+(this.tableConfig.pageNum-1)*5,1),
-            this.$message.info(index+(this.tableConfig.pageNum-1)*5);
+            this.softDel(index);
           },
 
           // 列表数据传入到抽屉
@@ -299,18 +304,38 @@
               thumb_url: item.thumb_url
             };
           },
-          //列表数据删除
-          delData(index){
+          // 软删除（禁用）
+          softDel(index){
             var targetId = this.formdata[index+(this.tableConfig.pageNum-1)*5].id;
             axios({
-              method:'delete',
+              method:'patch',
               url: VIDEOS_URL+'?id=eq.'+encodeURIComponent(targetId),
               headers:supabaseHeaders,
+              data:{ is_disabled: true }
             }).then(res =>{
-                console.log("删除成功:", res);
+                console.log("已禁用:", res);
+                this.getData();
+                this.$message.success("已禁用，前台不再展示");
             }).catch(err =>{
-                console.error("删除失败:", err);
-                this.$message.error("删除失败: " + (err.response?.data?.message || err.message));
+                console.error("操作失败:", err);
+                this.$message.error("操作失败: " + (err.response?.data?.message || err.message));
+            });
+          },
+          // 恢复（取消禁用）
+          restore(index){
+            var targetId = this.formdata[index+(this.tableConfig.pageNum-1)*5].id;
+            axios({
+              method:'patch',
+              url: VIDEOS_URL+'?id=eq.'+encodeURIComponent(targetId),
+              headers:supabaseHeaders,
+              data:{ is_disabled: false }
+            }).then(res =>{
+                console.log("已恢复:", res);
+                this.getData();
+                this.$message.success("已恢复，前台重新展示");
+            }).catch(err =>{
+                console.error("恢复失败:", err);
+                this.$message.error("恢复失败: " + (err.response?.data?.message || err.message));
             });
           },
           // 清除添加站点的内容

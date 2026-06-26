@@ -179,7 +179,7 @@ function timedesc(now){
 		}
 		axios({
 	         method:'GET',
-	         url: VIDEOS_URL+'?order=created_at.desc&limit=8',
+	         url: VIDEOS_URL+'?order=created_at.desc&limit=8&is_disabled=not.is.true',
 	         headers:supabaseHeaders
 			}).then(res =>{
 	            HtmlStr="";
