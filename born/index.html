@@ -19,27 +19,36 @@
 <script src="../js/jquery.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/axios.min.js"></script>
-<script>
-function get_id(){
-    url=window.location.href
-    url=url.split('?')[1]
-    return url
-}
-console.log(get_id())
-HtmlStr="";
-axios({
-	method:'GET',
-	url: serverURL+'/'+get_id(),
-	headers:headers
-}).then(res =>{
-	console.log(res)
-	console.log(serverURL+'/'+get_id())
-	HtmlStr='<video id="my-video" class="video-js" controls preload="auto" width="640" height="264" poster="'+res.data.img+'" data-setup="" ><source  src="'+res.data.url+'" type="video/mp4" /><source  src="'+res.data.url+'" type="video/webm" /></video>';
-	$(".vid-pr").html(HtmlStr);
-
-})
-
-</script>
+	<script>
+	function get_id(){
+	    var params = new URLSearchParams(window.location.search);
+	    var id = params.get('id');
+	    if (id) return id;
+	    var raw = window.location.search.substring(1);
+	    if (raw && raw.indexOf('=') === -1) {
+	      return raw;
+	    }
+	    return null;
+	}
+	console.log(get_id())
+	HtmlStr="";
+	var videoId = get_id();
+	if (videoId) {
+	  axios({
+	    method:'GET',
+	    url: VIDEOS_URL+'?id=eq.'+encodeURIComponent(videoId)+'&select=*',
+	    headers:supabaseHeaders
+	  }).then(res =>{
+	    console.log(res)
+	    if (res.data && res.data.length > 0) {
+	      var v = res.data[0];
+	      HtmlStr='<video id="my-video" class="video-js" controls preload="auto" width="640" height="264" poster="'+v.thumb_url+'" data-setup="" ><source  src="'+v.video_url+'" type="video/mp4" /><source  src="'+v.video_url+'" type="video/webm" /></video>';
+	      $(".vid-pr").html(HtmlStr);
+	    }
+	  })
+	}
+	
+	</script>
 </head>
 <style>
 	body::-webkit-scrollbar{

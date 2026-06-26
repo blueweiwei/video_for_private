@@ -163,22 +163,22 @@
     //                     }
              
 	// })
-	function timedesc(now){
-		return moment(now).format('YYYY-MM-DD HH:mm')
-	}
-	axios({
-         method:'GET',
-         url: serverURL+'?order=-createdAt&limit=8',
-         headers:headers
-		}).then(res =>{
-            HtmlStr="";
-			req=res.data.results
-			for(var i = 0; i < req.length; i++){
-				console.log(req[i])
-				HtmlStr+="<div class='col-lg-3 col-md-6 col-sm-6 col-6 full_wdth'><div class='videoo'><div class='vid_thumbainl'><a target='_black' href='born/index.html?"+req[i].objectId+"' title=''><img src='"+req[i].img+"' alt=''><span class='watch_later'><i class='icon-watch_later_fill'></i></span></a></div><div class='video_info'><h3><a target='_black' href='born?"+req[i].objectId+"' title=''>"+req[i].title+"</a></h3><h4><a target='_black' href='born/index.html?"+req[i].objectId+"' title=''>"+req[i].desc+"</a> <span class='verify_ic'><i class='icon-tick'></i></span></h4><span><small class='posted_dt'>"+timedesc(req[i].createdAt)+"</small></span></div></div></div>";
-			}
-			$("#videolist").html(HtmlStr);
-       })
+function timedesc(now){
+			return moment(now).format('YYYY-MM-DD HH:mm')
+		}
+		axios({
+	         method:'GET',
+	         url: VIDEOS_URL+'?order=created_at.desc&limit=8',
+	         headers:supabaseHeaders
+			}).then(res =>{
+	            HtmlStr="";
+				req=res.data
+				for(var i = 0; i < req.length; i++){
+					console.log(req[i])
+					HtmlStr+="<div class='col-lg-3 col-md-6 col-sm-6 col-6 full_wdth'><div class='videoo'><div class='vid_thumbainl'><a target='_black' href='born/index.html?id="+req[i].id+"' title=''><img src='"+req[i].thumb_url+"' alt=''><span class='watch_later'><i class='icon-watch_later_fill'></i></span></a></div><div class='video_info'><h3><a target='_black' href='born?id="+req[i].id+"' title=''>"+req[i].title+"</a></h3><h4><a target='_black' href='born/index.html?id="+req[i].id+"' title=''>"+req[i].description+"</a> <span class='verify_ic'><i class='icon-tick'></i></span></h4><span><small class='posted_dt'>"+timedesc(req[i].created_at)+"</small></span></div></div></div>";
+				}
+				$("#videolist").html(HtmlStr);
+	       })
 </script>
 
 

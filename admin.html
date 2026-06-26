@@ -98,7 +98,7 @@
                         },
                       ]"
                       placeholder="请输入视频标题"
-                      v-model="ed.content"
+                      v-model="ed.title"
                     />
                   </a-form-item>
                 </a-col>
@@ -106,13 +106,13 @@
                   <a-form-item label="站点详述">
                     <a-input
                       v-decorator="[
-                        'desc',
+                        'description',
                         {
                           rules: [{ required: true, message: '请输入站点详述' }],
                         },
                       ]"
                       placeholder="请输入站点详述"
-                      v-model="ed.desc"
+                      v-model="ed.description"
                     />
                   </a-form-item>
                 </a-col>
@@ -120,13 +120,13 @@
                   <a-form-item label="站点URL">
                     <a-input
                       v-decorator="[
-                        'url',
+                        'video_url',
                         {
                           rules: [{ required: true, message: '请输入站点URL' }],
                         },
                       ]"
                       placeholder="请输入站点URL"
-                      v-model="ed.url"
+                      v-model="ed.video_url"
                     />
                   </a-form-item>
                 </a-col>
@@ -134,13 +134,13 @@
                   <a-form-item label="站点小图标">
                     <a-input
                       v-decorator="[
-                        'url',
+                        'thumb_url',
                         {
                           rules: [{ required: true, message: '请输入站点图标URL' }],
                         },
                       ]"
                       placeholder="请输入站点图标URL"
-                      v-model="ed.img"
+                      v-model="ed.thumb_url"
                     />
                   </a-form-item>
                 </a-col>
@@ -163,7 +163,7 @@
                   <a-button :style="{ marginRight: '8px' }" @click="onClose">
                     取消
                   </a-button>
-                  <a-button type="primary" @click="subEdit(ed.objectId),onClose()">
+                  <a-button type="primary" @click="subEdit(ed.id),onClose()">
                     更新
                   </a-button>
                 </div>
@@ -199,13 +199,13 @@
                   <a-form-item label="站点详述">
                     <a-input
                       v-decorator="[
-                        'desc',
+                        'description',
                         {
                           rules: [{ required: true, message: '请输入站点详述' }],
                         },
                       ]"
                       placeholder="请输入站点详述"
-                      v-model="dr.desc"
+                      v-model="dr.description"
                     />
                   </a-form-item>
                 </a-col>
@@ -213,13 +213,13 @@
                   <a-form-item label="站点URL">
                     <a-input
                       v-decorator="[
-                        'url',
+                        'video_url',
                         {
                           rules: [{ required: true, message: '请输入站点URL' }],
                         },
                       ]"
                       placeholder="请输入站点URL"
-                      v-model="dr.url"
+                      v-model="dr.video_url"
                     />
                   </a-form-item>
                 </a-col>
@@ -227,13 +227,13 @@
                   <a-form-item label="站点小图标--头像">
                     <a-input
                       v-decorator="[
-                        'url',
+                        'thumb_url',
                         {
                           rules: [{ required: true, message: '请输入站点图标URL' }],
                         },
                       ]"
                       placeholder="请输入站点图标URL"
-                      v-model="dr.img"
+                      v-model="dr.thumb_url"
                     />
                   </a-form-item>
                 </a-col>
@@ -269,9 +269,9 @@
         data: { 
           columns : [
             { title: '标题', width: 100, dataIndex: 'title', key: 'title', fixed: 'left' },
-            { title: '视频描述', width: 200,dataIndex: 'desc', key: 'desc' },
-            { title: '视频背景图', width: 100,dataIndex: 'img', key: 'img' },
-            { title: '视频链接', dataIndex: 'url', key: 'url' },
+            { title: '视频描述', width: 200,dataIndex: 'description', key: 'description' },
+            { title: '视频背景图', width: 100,dataIndex: 'thumb_url', key: 'thumb_url' },
+            { title: '视频链接', dataIndex: 'video_url', key: 'video_url' },
             {
               title: '编辑',
               key: 'operation',
@@ -282,16 +282,16 @@
           ],
           dr:{
             title:"",
-            desc:"",
-            url:"",
-            img:""
+            description:"",
+            video_url:"",
+            thumb_url:""
           },
           ed:{
+            id:"",
             title:"",
-            desc:"",
-            url:"",
-            img:"",
-            objectId:""
+            description:"",
+            video_url:"",
+            thumb_url:""
           },
           tableConfig:{
             pageNum: 1
@@ -312,19 +312,22 @@
           addData(){
             axios({
               method:'post',
-              url:serverURL,
-              headers:headers,
+              url:VIDEOS_URL,
+              headers:supabaseHeaders,
               data:{
                 title:this.dr.title,
-                desc:this.dr.desc,
-                url:this.dr.url,
-                img:this.dr.img
+                description:this.dr.description,
+                video_url:this.dr.video_url,
+                thumb_url:this.dr.thumb_url
               }
             }).then(res =>{
-                console.log(res);
+                console.log("新增成功:", res);
                 this.getData();
+                this.$message.success("新增成功!");
+            }).catch(err =>{
+                console.error("新增失败:", err);
+                this.$message.error("新增失败: " + (err.response?.data?.message || err.message));
             })
-            this.$message.info("submit addSite message!");
           },
 
           // 列表编辑删除数据
@@ -340,16 +343,27 @@
 
           // 列表数据传入到抽屉
           moveToDr(index){
-            this.ed =this.formdata[index+(this.tableConfig.pageNum-1)*5]
+            var item = this.formdata[index+(this.tableConfig.pageNum-1)*5];
+            this.ed = {
+              id: item.id,
+              title: item.title,
+              description: item.description,
+              video_url: item.video_url,
+              thumb_url: item.thumb_url
+            };
           },
           //列表数据删除
           delData(index){
+            var targetId = this.formdata[index+(this.tableConfig.pageNum-1)*5].id;
             axios({
               method:'delete',
-              url: serverURL+'/'+this.formdata[index].objectId,
-              headers:headers,
+              url: VIDEOS_URL+'?id=eq.'+encodeURIComponent(targetId),
+              headers:supabaseHeaders,
             }).then(res =>{
-                console.log(res);
+                console.log("删除成功:", res);
+            }).catch(err =>{
+                console.error("删除失败:", err);
+                this.$message.error("删除失败: " + (err.response?.data?.message || err.message));
             });
           },
           // 清除添加站点的内容
@@ -360,23 +374,26 @@
             this.ed=[]
           },
           //提交更新站点的请求
-          subEdit(index){
-            url=serverURL+'/'+index,
-            console.log(url);
+          subEdit(id){
+            console.log("正在更新ID:", id);
             axios({
-              method:'put',
-              url:url,
-              headers:headers,
+              method:'patch',
+              url: VIDEOS_URL+'?id=eq.'+encodeURIComponent(id),
+              headers:supabaseHeaders,
               data:{
                 title:this.ed.title,
-                desc:this.ed.desc,
-                url:this.ed.url,
-                img:this.ed.img
+                description:this.ed.description,
+                video_url:this.ed.video_url,
+                thumb_url:this.ed.thumb_url
               }
             }).then(res =>{
-                console.log(res);
+                console.log("更新成功:", res);
+                this.getData(); // 刷新列表
+                this.$message.success("修改成功!");
+            }).catch(err =>{
+                console.error("更新失败:", err);
+                this.$message.error("修改失败: " + (err.response?.data?.message || err.message));
             })
-            this.$message.info("submit editSite message!")
           },
 
           // 抽屉展示/收起
@@ -396,15 +413,11 @@
             this.formdata=[],
             axios({
               method:'get',
-              url: serverURL+'?order=-createdAt',
-              headers:headers
+              url: VIDEOS_URL+'?order=created_at.desc',
+              headers:supabaseHeaders
             }).then(res =>{
-              for( var i=0;i<res.data.results.length;i++){
-                this.formdata.push(res.data.results[i])
-              }
+              this.formdata = res.data || [];
               console.log(this.formdata);
-              
-          // console.log(serverURL+this.formdata[0].objectId)
             });
           },
         }
