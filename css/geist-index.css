@@ -1,0 +1,430 @@
+/* =====================================================
+   Geist Design System — Oren Video (Light Theme)
+   ===================================================== */
+
+/* ----- Geist Font ----- */
+@import url('https://cdn.jsdelivr.net/npm/geist-font@1.2.0/dist/fonts/geist-sans/style.css');
+@import url('https://cdn.jsdelivr.net/npm/geist-font@1.2.0/dist/fonts/geist-mono/style.css');
+
+/* ----- Design Tokens ----- */
+:root {
+  /* Semantic */
+  --geist-primary: #171717;
+  --geist-secondary: #4d4d4d;
+  --geist-tertiary: #006bff;
+  --geist-background: #ffffff;
+  --geist-background-secondary: #fafafa;
+
+  /* Gray Scale */
+  --geist-gray-100: #f2f2f2;
+  --geist-gray-200: #ebebeb;
+  --geist-gray-300: #e6e6e6;
+  --geist-gray-400: #eaeaea;
+  --geist-gray-500: #c9c9c9;
+  --geist-gray-600: #a8a8a8;
+  --geist-gray-700: #8f8f8f;
+  --geist-gray-800: #7d7d7d;
+  --geist-gray-900: #4d4d4d;
+  --geist-gray-1000: #171717;
+
+  /* Alpha Gray */
+  --geist-alpha-100: rgba(0,0,0,0.05);
+  --geist-alpha-200: rgba(0,0,0,0.08);
+  --geist-alpha-300: rgba(0,0,0,0.10);
+  --geist-alpha-400: rgba(0,0,0,0.08);
+  --geist-alpha-500: rgba(0,0,0,0.21);
+  --geist-alpha-600: rgba(0,0,0,0.24);
+  --geist-alpha-700: rgba(0,0,0,0.44);
+  --geist-alpha-800: rgba(0,0,0,0.51);
+  --geist-alpha-900: rgba(0,0,0,0.70);
+  --geist-alpha-1000: rgba(0,0,0,0.91);
+
+  /* Spacing (4px grid) */
+  --geist-space-1: 4px;
+  --geist-space-2: 8px;
+  --geist-space-3: 12px;
+  --geist-space-4: 16px;
+  --geist-space-5: 20px;
+  --geist-space-6: 24px;
+  --geist-space-8: 32px;
+  --geist-space-10: 40px;
+  --geist-space-12: 48px;
+  --geist-space-16: 64px;
+  --geist-space-20: 80px;
+
+  /* Radius */
+  --geist-radius: 6px;
+  --geist-radius-large: 12px;
+
+  /* Shadows */
+  --geist-shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --geist-shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --geist-shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+
+  /* Layout */
+  --header-height: 56px;
+  --content-max-width: 1200px;
+}
+
+/* ----- Reset & Base ----- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--geist-primary);
+  background: var(--geist-background);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ----- Typography Utilities ----- */
+.geist-h1 {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 56px;
+  letter-spacing: -2.88px;
+}
+
+.geist-h2 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -1.28px;
+}
+
+.geist-h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+}
+
+.geist-body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.geist-small {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.geist-mono {
+  font-family: 'Geist Mono', monospace;
+}
+
+/* ----- Container ----- */
+.container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--geist-space-6);
+}
+
+/* ----- Header / Nav ----- */
+.site-header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--geist-gray-400);
+  background: var(--geist-background);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.site-logo {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.32px;
+  color: var(--geist-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--geist-space-2);
+}
+
+.site-logo svg {
+  width: 20px;
+  height: 20px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--geist-space-4);
+}
+
+.header-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--geist-secondary);
+  transition: color 0.15s ease;
+  padding: var(--geist-space-1) 0;
+}
+
+.header-link:hover {
+  color: var(--geist-tertiary);
+}
+
+/* ----- Hero / Banner ----- */
+.hero {
+  padding: var(--geist-space-20) 0 var(--geist-space-16);
+  text-align: center;
+}
+
+.hero__title {
+  margin-bottom: var(--geist-space-2);
+}
+
+.hero__subtitle {
+  color: var(--geist-secondary);
+  margin-top: var(--geist-space-2);
+}
+
+.hero__divider {
+  width: 60px;
+  height: 2px;
+  background: var(--geist-gray-300);
+  margin: var(--geist-space-6) auto;
+  border: none;
+}
+
+.hero__meta {
+  color: var(--geist-gray-600);
+  font-size: 14px;
+}
+
+.hero__meta a {
+  color: var(--geist-tertiary);
+  font-weight: 500;
+}
+
+/* ----- Section ----- */
+.section {
+  padding: var(--geist-space-12) 0;
+}
+
+.section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--geist-space-8);
+}
+
+.section__header h2 {
+  margin: 0;
+}
+
+.section__link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--geist-tertiary);
+  transition: opacity 0.15s ease;
+}
+
+.section__link:hover {
+  opacity: 0.7;
+}
+
+/* ----- Video Grid ----- */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--geist-space-6);
+}
+
+@media (max-width: 1024px) {
+  .video-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .video-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .video-grid { grid-template-columns: 1fr; }
+}
+
+/* ----- Video Card ----- */
+.video-card {
+  border-radius: var(--geist-radius-large);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  background: var(--geist-background);
+  border: 1px solid var(--geist-gray-200);
+}
+
+.video-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--geist-shadow-md);
+}
+
+.video-card__cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--geist-gray-100);
+}
+
+.video-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.video-card:hover .video-card__cover img {
+  transform: scale(1.03);
+}
+
+.video-card__body {
+  padding: var(--geist-space-3) var(--geist-space-4) var(--geist-space-4);
+}
+
+.video-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: var(--geist-space-1);
+}
+
+.video-card__title a {
+  color: var(--geist-primary);
+  transition: color 0.15s ease;
+}
+
+.video-card__title a:hover {
+  color: var(--geist-tertiary);
+}
+
+.video-card__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--geist-gray-600);
+  font-size: 13px;
+  line-height: 18px;
+  margin-bottom: var(--geist-space-2);
+  min-height: 36px;
+}
+
+.video-card__time {
+  color: var(--geist-gray-600);
+  font-size: 12px;
+}
+
+/* ----- Load More Button ----- */
+.load-more {
+  text-align: center;
+  padding: var(--geist-space-12) 0 var(--geist-space-8);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Geist Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 8px 20px;
+  border-radius: var(--geist-radius);
+  border: 1px solid var(--geist-gray-300);
+  background: var(--geist-background);
+  color: var(--geist-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--geist-gray-100);
+  border-color: var(--geist-gray-500);
+}
+
+.btn--primary {
+  background: var(--geist-primary);
+  color: white;
+  border-color: var(--geist-primary);
+}
+
+.btn--primary:hover {
+  background: var(--geist-gray-1000);
+}
+
+.btn--ghost {
+  border-color: var(--geist-gray-300);
+  background: transparent;
+  color: var(--geist-secondary);
+  min-width: 140px;
+}
+
+.btn--ghost:hover {
+  border-color: var(--geist-gray-600);
+  color: var(--geist-primary);
+}
+
+/* ----- Footer ----- */
+.site-footer {
+  border-top: 1px solid var(--geist-gray-400);
+  padding: var(--geist-space-8) 0;
+  text-align: center;
+  color: var(--geist-gray-600);
+  font-size: 12px;
+}
+
+/* ----- Empty State ----- */
+.empty-state {
+  text-align: center;
+  padding: var(--geist-space-20) 0;
+  color: var(--geist-gray-600);
+}
+
+.empty-state svg {
+  margin-bottom: var(--geist-space-4);
+  opacity: 0.3;
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+
+/* ----- Loading ----- */
+.loading-dots {
+  text-align: center;
+  padding: var(--geist-space-20) 0;
+  color: var(--geist-gray-600);
+}

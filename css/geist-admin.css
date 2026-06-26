@@ -1,0 +1,255 @@
+/* =====================================================
+   Geist Design System — Admin (Ant Design Override)
+   ===================================================== */
+
+/* ----- Geist Font ----- */
+@import url('https://cdn.jsdelivr.net/npm/geist-font@1.2.0/dist/fonts/geist-sans/style.css');
+
+/* ----- Design Tokens ----- */
+:root {
+  --geist-primary: #171717;
+  --geist-secondary: #4d4d4d;
+  --geist-tertiary: #006bff;
+  --geist-background: #ffffff;
+  --geist-background-secondary: #fafafa;
+  --geist-gray-100: #f2f2f2;
+  --geist-gray-200: #ebebeb;
+  --geist-gray-300: #e6e6e6;
+  --geist-gray-400: #eaeaea;
+  --geist-gray-500: #c9c9c9;
+  --geist-gray-600: #a8a8a8;
+  --geist-gray-700: #8f8f8f;
+  --geist-gray-800: #7d7d7d;
+  --geist-gray-900: #4d4d4d;
+  --geist-gray-1000: #171717;
+  --geist-space-2: 8px;
+  --geist-space-3: 12px;
+  --geist-space-4: 16px;
+  --geist-space-6: 24px;
+  --geist-radius: 6px;
+}
+
+/* ----- Base ----- */
+body {
+  font-family: 'Geist Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ----- Ant Design 主题覆盖 ----- */
+
+/* 主色 */
+.ant-btn-primary,
+.ant-menu-item-selected,
+.ant-menu:not(.ant-menu-horizontal) .ant-menu-item-selected {
+  background-color: var(--geist-tertiary) !important;
+  border-color: var(--geist-tertiary) !important;
+}
+
+.ant-btn-primary:hover,
+.ant-btn-primary:focus {
+  background-color: #0059ec !important;
+  border-color: #0059ec !important;
+}
+
+.ant-btn {
+  font-family: 'Geist Sans', sans-serif !important;
+  font-size: 14px !important;
+  border-radius: var(--geist-radius) !important;
+}
+
+/* 链接颜色 */
+a {
+  color: var(--geist-tertiary) !important;
+}
+
+/* ----- Layout ----- */
+
+/* 顶栏 */
+.admin-header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  background: #fff !important;
+  border-bottom: 1px solid var(--geist-gray-400);
+  line-height: 56px;
+}
+
+.admin-header__brand {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--geist-primary);
+}
+
+.admin-header__brand svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* 侧栏 */
+.ant-layout-sider {
+  background: var(--geist-background-secondary) !important;
+  border-right: 1px solid var(--geist-gray-400) !important;
+}
+
+.ant-layout-sider .ant-menu {
+  background: transparent !important;
+}
+
+.ant-menu-inline {
+  border-right: none !important;
+}
+
+.ant-menu-item {
+  font-family: 'Geist Sans', sans-serif !important;
+  font-size: 14px !important;
+  color: var(--geist-secondary) !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+.ant-menu-item:hover {
+  color: var(--geist-primary) !important;
+  background: var(--geist-gray-100) !important;
+}
+
+.ant-menu-item-selected {
+  color: var(--geist-primary) !important;
+  font-weight: 500;
+  background: var(--geist-gray-200) !important;
+}
+
+/* 内容区域 */
+.admin-content {
+  background: #fff !important;
+  border-radius: var(--geist-radius) !important;
+}
+
+/* ----- 表格 ----- */
+.ant-table-thead > tr > th {
+  background: #fff !important;
+  font-family: 'Geist Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--geist-gray-700) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--geist-gray-400) !important;
+  padding: 12px 16px !important;
+}
+
+.ant-table-tbody > tr > td {
+  font-family: 'Geist Sans', sans-serif !important;
+  font-size: 14px !important;
+  color: var(--geist-primary) !important;
+  border-bottom: 1px solid var(--geist-gray-100) !important;
+  padding: 12px 16px !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: var(--geist-background-secondary) !important;
+}
+
+.ant-table-tbody > tr.ant-table-row-selected > td {
+  background: #f0f7ff !important;
+}
+
+/* Table pagination */
+.ant-pagination-item-active {
+  border-color: var(--geist-tertiary) !important;
+}
+
+.ant-pagination-item-active a {
+  color: var(--geist-tertiary) !important;
+}
+
+/* ----- Drawer ----- */
+.ant-drawer-header {
+  border-bottom: 1px solid var(--geist-gray-200) !important;
+  padding: 16px 24px !important;
+}
+
+.ant-drawer-title {
+  font-family: 'Geist Sans', sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.4px;
+}
+
+.ant-drawer-body {
+  padding: 24px !important;
+}
+
+/* Form labels */
+.ant-form-item-label > label {
+  font-family: 'Geist Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--geist-gray-800) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ant-input {
+  font-family: 'Geist Sans', sans-serif !important;
+  border-radius: var(--geist-radius) !important;
+  border-color: var(--geist-gray-300) !important;
+}
+
+.ant-input:hover {
+  border-color: var(--geist-gray-600) !important;
+}
+
+.ant-input:focus {
+  border-color: var(--geist-tertiary) !important;
+  box-shadow: 0 0 0 2px rgba(0,107,255,0.1) !important;
+}
+
+/* ----- Buttons in table actions ----- */
+.ant-btn-sm {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  height: 28px !important;
+  padding: 0 12px !important;
+}
+
+/* ----- Search ----- */
+.ant-input-search .ant-input {
+  border-radius: var(--geist-radius) !important;
+}
+
+.ant-input-search .ant-input-search-button {
+  border-radius: 0 var(--geist-radius) var(--geist-radius) 0 !important;
+}
+
+/* ----- Section title ----- */
+.section-title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.96px;
+  margin-bottom: 16px;
+}
+
+/* ----- Scrollbar ----- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--geist-gray-300);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--geist-gray-500);
+}

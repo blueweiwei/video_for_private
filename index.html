@@ -23,8 +23,19 @@
 <script src="js/config.js"></script>
 </head>
 <style>
-	body::-webkit-scrollbar{
-		display: none;
+	body::-webkit-scrollbar{ display: none; }
+	.desc-clamp a {
+	  display: -webkit-box;
+	  -webkit-line-clamp: 2;
+	  -webkit-box-orient: vertical;
+	  overflow: hidden;
+	  text-overflow: ellipsis;
+	  line-height: 1.4;
+	  max-height: 2.8em;
+	}
+	h4.desc-clamp {
+	  margin: 0;
+	  overflow: hidden;
 	}
 	</style>
 
@@ -175,7 +186,7 @@ function timedesc(now){
 				req=res.data
 				for(var i = 0; i < req.length; i++){
 					console.log(req[i])
-					HtmlStr+="<div class='col-lg-3 col-md-6 col-sm-6 col-6 full_wdth'><div class='videoo'><div class='vid_thumbainl'><a target='_black' href='born/index.html?id="+req[i].id+"' title=''><img src='"+req[i].thumb_url+"' alt=''><span class='watch_later'><i class='icon-watch_later_fill'></i></span></a></div><div class='video_info'><h3><a target='_black' href='born?id="+req[i].id+"' title=''>"+req[i].title+"</a></h3><h4><a target='_black' href='born/index.html?id="+req[i].id+"' title=''>"+req[i].description+"</a> <span class='verify_ic'><i class='icon-tick'></i></span></h4><span><small class='posted_dt'>"+timedesc(req[i].created_at)+"</small></span></div></div></div>";
+					HtmlStr+="<div class='col-lg-3 col-md-6 col-sm-6 col-6 full_wdth'><div class='videoo'><div class='vid_thumbainl'><a target='_black' href='born/index.html?id="+req[i].id+"' title=''><img src='"+req[i].thumb_url+"' alt=''><span class='watch_later'><i class='icon-watch_later_fill'></i></span></a></div><div class='video_info'><h3><a target='_black' href='born?id="+req[i].id+"' title=''>"+req[i].title+"</a></h3><h4 class='desc-clamp'><a target='_black' href='born/index.html?id="+req[i].id+"' title=''>"+req[i].description+"</a> <span class='verify_ic'><i class='icon-tick'></i></span></h4><span><small class='posted_dt'>"+timedesc(req[i].created_at)+"</small></span></div></div></div>";
 				}
 				$("#videolist").html(HtmlStr);
 	       })

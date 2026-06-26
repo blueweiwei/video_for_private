@@ -3,148 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Oren Admin — 内容管理</title>
     <script src="js/vue.min.js"></script><script src="https://cdn.jsdelivr.net/npm/ant-design-vue@1.4.10/dist/antd.min.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/ant-design-vue@1.4.10/dist/antd.min.css" rel="stylesheet" type="text/css" />
-    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/geist-admin.css">
     <script src="js/axios.min.js"></script>
     <script src="js/config.js"></script>
 
 </head>
 <style>
-</style>
-<body>
-    <div id="app">
-        <template>
-            <a-layout id="components-layout-demo-fixed-sider">
-              <a-layout-sider :style="{ overflow: 'auto', height: '100vh', position: 'fixed', left: 0 }">
-                <div class="logo" ></div>
-                <a-menu theme="dark" mode="inline" :default-selected-keys="['1']">
-                  <a-menu-item key="1">
-                    <a-icon type="user" ></a-icon>
-                    <span class="nav-text">nav 1</span>
-                  </a-menu-item>
-                  <!-- <a-menu-item key="2">
-                    <a-icon type="video-camera" ></a-icon>
-                    <span class="nav-text">nav 2</span>
-                  </a-menu-item>
-                  <a-menu-item key="3">
-                    <a-icon type="upload" ></a-icon>
-                    <span class="nav-text">nav 3</span>
-                  </a-menu-item> -->
-                  
-                </a-menu>
-              </a-layout-sider>
-              <a-layout :style="{ marginLeft: '200px' }">
-                <a-layout-header :style="{ background: '#fff', padding: 0 }" ></a-layout-header>
-                <a-layout-content style="border-radius: 5px;" :style="{ padding: '10px',margin: '24px 16px 0', background: '#fff', overflow: 'initial' }">
-                   <div class="content-all">
-                      <div class="header">
-                        <div style="height: 50px;">
-                          <a-button style="float: right;margin:20px ;" @click="addDrawer"> <a-icon type="plus" ></a-icon> 新标签 </a-button>
-                        </div>
-                        <a-input-search
-                          placeholder="input search text"
-                          enter-button="Search"
-                          size="large"
-                          maxLength="100"
-                          @search=""
-                          style="max-width: 400px;"
-                        ></a-input-search>
-                        
-                      </div>
-                    <template>
-                      <div class="list">
-                      <a-table :default-current="2" :columns="columns" :data-source="formdata" :scroll="{ x: 400 }" 
-                      :pagination="{
-                        current: tableConfig.pageNum,
-                        defaultPageSize: 5,
-                        onChange: (pageNumber) => tableConfig.pageNum = pageNumber,
-                      }"
-                      >
-                        <a slot="action" slot-scope="row, record, index" href="javascript:;">
-                          <a-button  @click="visible = true,edit(index)" type="primary" size="small" style="margin-right: 5px" >修改</a-button>
-                          <a-button type="error" size="small" @click="remove(index)">删除</a-button>
-                        </a>
-                      </a-table>
+	</style>
+	<body>
+	    <div id="app">
+	        <a-layout id="components-layout-demo-fixed-sider">
+	            <!-- Sidebar -->
+	            <a-layout-sider :style="{ overflow: 'auto', height: '100vh', position: 'fixed', left: 0, width: '200px' }">
+	                <div style="height: 56px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #eaeaea;">
+	                    <span style="color: #171717; font-size: 15px; font-weight: 600; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px;">
+	                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" /></svg>
+	                        Oren Admin
+	                    </span>
+	                </div>
+	                <a-menu theme="light" mode="inline" :default-selected-keys="['1']">
+	                    <a-menu-item key="1">
+	                        <a-icon type="video-camera"></a-icon>
+	                        <span class="nav-text">视频管理</span>
+	                    </a-menu-item>
+	                    <a-menu-item key="2">
+	                        <a-icon type="setting"></a-icon>
+	                        <span class="nav-text">系统设置</span>
+	                    </a-menu-item>
+	                </a-menu>
+	            </a-layout-sider>
+
+	            <!-- Main Content -->
+	            <a-layout :style="{ marginLeft: '200px' }">
+	                <!-- Header -->
+	                <a-layout-header :style="{ background: '#fff', padding: '0 24px', height: '56px', lineHeight: '56px', borderBottom: '1px solid #eaeaea' }">
+	                    <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+	                        <span style="font-size: 14px; font-weight: 500; color: #4d4d4d;">视频管理</span>
+	                        <span style="font-size: 12px; color: #a8a8a8;">管理员</span>
+	                    </div>
+	                </a-layout-header>
+
+	                <!-- Content -->
+	                <a-layout-content style="padding: 24px; background: #fff; min-height: calc(100vh - 56px);">
+<div class="content-all">
+		                      <!-- Toolbar -->
+		                      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px;">
+		                        <a-input-search
+		                          placeholder="搜索视频标题..."
+		                          enter-button="搜索"
+		                          size="default"
+		                          maxLength="100"
+		                          @search=""
+		                          style="max-width: 320px;"
+		                        ></a-input-search>
+		                        <div style="display: flex; gap: 8px;">
+		                          <a-button type="primary" @click="addDrawer">
+		                            <a-icon type="plus"></a-icon> 新增视频
+		                          </a-button>
+		                        </div>
+		                      </div>
+		                    <template>
+		                      <div class="list">
+		                      <a-table :default-current="2" :columns="columns" :data-source="formdata" :scroll="{ x: 600 }" 
+		                      :pagination="{
+		                        current: tableConfig.pageNum,
+		                        defaultPageSize: 5,
+		                        pageSize: 5,
+		                        onChange: (pageNumber) => tableConfig.pageNum = pageNumber,
+		                        showSizeChanger: false,
+		                        size: 'small'
+		                      }"
+		                      size="middle"
+		                      >
+		                        <a slot="action" slot-scope="row, record, index" href="javascript:;">
+		                          <a-button @click="visible = true,edit(index)" type="primary" size="small" style="margin-right: 6px;">修改</a-button>
+		                          <a-button type="danger" size="small" ghost @click="remove(index)">删除</a-button>
+		                        </a>
+		                      </a-table>
                       </div>
                     </template>
                    </div>
                 </a-layout-content>
-                <a-layout-footer :style="{ textAlign: 'center' }">
-                  Ant Design ©2021 Created by Ant UED
+                <a-layout-footer style="text-align: center; padding: 12px 24px; font-size: 12px; color: #a8a8a8; border-top: 1px solid #eaeaea; background: #fff;">
+                    Oren Admin · © 2024
                 </a-layout-footer>
               </a-layout>
             </a-layout>
-          </template>
           <template>
             <div>
-              <a-drawer
-                title="修改视频信息"
-                :width="360"
-                :visible="visible"
-                :body-style="{ paddingBottom: '80px' }"
-                @close="onClose"
-              >
-              
-              <a-row :gutter="16">
-                <a-col :span="24">
-                  <a-form-item label="网站标题">
-                    <a-input
-                      v-decorator="[
-                        'title',
-                        {
-                          rules: [{ required: true, message: '请输入网站标题' }],
-                        },
-                      ]"
-                      placeholder="请输入视频标题"
-                      v-model="ed.title"
-                    />
-                  </a-form-item>
-                </a-col>
-                <a-col :span="24">
-                  <a-form-item label="站点详述">
-                    <a-input
-                      v-decorator="[
-                        'description',
-                        {
-                          rules: [{ required: true, message: '请输入站点详述' }],
-                        },
-                      ]"
-                      placeholder="请输入站点详述"
-                      v-model="ed.description"
-                    />
-                  </a-form-item>
-                </a-col>
-                <a-col :span="24">
-                  <a-form-item label="站点URL">
-                    <a-input
-                      v-decorator="[
-                        'video_url',
-                        {
-                          rules: [{ required: true, message: '请输入站点URL' }],
-                        },
-                      ]"
-                      placeholder="请输入站点URL"
-                      v-model="ed.video_url"
-                    />
-                  </a-form-item>
-                </a-col>
-                <a-col :span="24">
-                  <a-form-item label="站点小图标">
-                    <a-input
-                      v-decorator="[
-                        'thumb_url',
-                        {
-                          rules: [{ required: true, message: '请输入站点图标URL' }],
-                        },
-                      ]"
-                      placeholder="请输入站点图标URL"
-                      v-model="ed.thumb_url"
-                    />
-                  </a-form-item>
-                </a-col>
-              </a-row>
+<a-drawer
+	                title="修改视频信息"
+	                :width="380"
+	                :visible="visible"
+	                :body-style="{ paddingBottom: '80px' }"
+	                :maskClosable="false"
+	                :closable="true"
+	                @close="onClose"
+	              >
+	              
+	              <a-row :gutter="16">
+	                <a-col :span="24">
+	                  <a-form-item label="视频标题">
+	                    <a-input placeholder="请输入视频标题" v-model="ed.title" />
+	                  </a-form-item>
+	                </a-col>
+	                <a-col :span="24">
+	                  <a-form-item label="视频描述">
+	                    <a-input placeholder="请输入视频描述" v-model="ed.description" />
+	                  </a-form-item>
+	                </a-col>
+	                <a-col :span="24">
+	                  <a-form-item label="视频链接">
+	                    <a-input placeholder="请输入视频播放地址" v-model="ed.video_url" />
+	                  </a-form-item>
+	                </a-col>
+	                <a-col :span="24">
+	                  <a-form-item label="封面图片">
+	                    <a-input placeholder="请输入封面图片链接" v-model="ed.thumb_url" />
+	                  </a-form-item>
+	                </a-col>
+	              </a-row>
 
 
                 <div
@@ -172,72 +153,38 @@
           </template>
           <template>
             <div>
-              <a-drawer
-                title="添加新网站"
-                :width="360"
-                :visible="addSite"
-                :body-style="{ paddingBottom: '80px' }"
-                @close="onClose"
-              >
-
-              <a-row :gutter="16">
-                <a-col :span="24">
-                  <a-form-item label="网站标题">
-                    <a-input
-                      v-decorator="[
-                        'title',
-                        {
-                          rules: [{ required: true, message: '请输入网站标题' }],
-                        },
-                      ]"
-                      placeholder="请输入网站标题"
-                      v-model="dr.title"
-                    />
-                  </a-form-item>
-                </a-col>
-                <a-col :span="24">
-                  <a-form-item label="站点详述">
-                    <a-input
-                      v-decorator="[
-                        'description',
-                        {
-                          rules: [{ required: true, message: '请输入站点详述' }],
-                        },
-                      ]"
-                      placeholder="请输入站点详述"
-                      v-model="dr.description"
-                    />
-                  </a-form-item>
-                </a-col>
-                <a-col :span="24">
-                  <a-form-item label="站点URL">
-                    <a-input
-                      v-decorator="[
-                        'video_url',
-                        {
-                          rules: [{ required: true, message: '请输入站点URL' }],
-                        },
-                      ]"
-                      placeholder="请输入站点URL"
-                      v-model="dr.video_url"
-                    />
-                  </a-form-item>
-                </a-col>
-                <a-col :span="24">
-                  <a-form-item label="站点小图标--头像">
-                    <a-input
-                      v-decorator="[
-                        'thumb_url',
-                        {
-                          rules: [{ required: true, message: '请输入站点图标URL' }],
-                        },
-                      ]"
-                      placeholder="请输入站点图标URL"
-                      v-model="dr.thumb_url"
-                    />
-                  </a-form-item>
-                </a-col>
-              </a-row>
+<a-drawer
+	                title="新增视频"
+	                :width="380"
+	                :visible="addSite"
+	                :body-style="{ paddingBottom: '80px' }"
+	                :maskClosable="false"
+	                :closable="true"
+	                @close="onClose"
+	              >
+	              
+	              <a-row :gutter="16">
+	                <a-col :span="24">
+	                  <a-form-item label="视频标题">
+	                    <a-input placeholder="请输入视频标题" v-model="dr.title" />
+	                  </a-form-item>
+	                </a-col>
+	                <a-col :span="24">
+	                  <a-form-item label="视频描述">
+	                    <a-input placeholder="请输入视频描述" v-model="dr.description" />
+	                  </a-form-item>
+	                </a-col>
+	                <a-col :span="24">
+	                  <a-form-item label="视频链接">
+	                    <a-input placeholder="请输入视频播放地址" v-model="dr.video_url" />
+	                  </a-form-item>
+	                </a-col>
+	                <a-col :span="24">
+	                  <a-form-item label="封面图片">
+	                    <a-input placeholder="请输入封面图片链接" v-model="dr.thumb_url" />
+	                  </a-form-item>
+	                </a-col>
+	              </a-row>
 
                 <div
                   :style="{
